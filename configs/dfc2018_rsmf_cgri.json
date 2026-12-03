@@ -1,0 +1,152 @@
+{
+  "dataset": "DFC2018",
+  "model_variant": "mcim_only",
+  "model": {
+    "in_channels": 15,
+    "num_classes": 18,
+    "enable_flash": true,
+    "lidar_in_dim": 7,
+    "hsi_in_dim": 8,
+    "enable_rpe": false,
+    "upcast_attention": false,
+    "upcast_softmax": false,
+    "attn_drop": 0.1,
+    "proj_drop": 0.1,
+    "drop_path": 0.2,
+    "enable_z_reorder": false,
+    "enable_oa_pooling": false,
+    "enc_patch_size": [
+      1024,
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "dec_patch_size": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "enc_joint_dim": [
+      16,
+      32,
+      48,
+      48,
+      64
+    ],
+    "enc_joint_gate_init": [
+      0.3,
+      0.25,
+      0.2,
+      0.1,
+      0.1
+    ],
+    "enc_joint_residual_scale": [
+      1.0,
+      1.0,
+      0.75,
+      0.35,
+      0.25
+    ],
+    "debug_nan": false,
+    "flash_dtype_policy": "bf16",
+    "flash_fallback_policy": "disable_flash_for_batch",
+    "qkv_clip": null,
+    "memory_tokens": 12,
+    "overlap_stride_ratio": 0.5,
+    "z_reorder_band_radius": 4,
+    "fusion_type": "shared_memory",
+    "enable_write_vector_gate": false,
+    "enable_role_write_bias": false,
+    "role_router_temperature": 1.0,
+    "role_bias_scale": 1.0,
+    "write_gate_scale": 0.3,
+    "enable_selective_write": true,
+    "selective_write_hidden_dim": 32,
+    "selective_write_init_bias": 0.0,
+    "selective_write_mode": "topk",
+    "selective_write_threshold": 0.6,
+    "selective_write_topk_ratio": 0.375,
+    "selective_write_topk_min_keep": 16,
+    "selective_write_detach_mask": false,
+    "enable_gate_regularization": true,
+    "gate_reg_warmup_epochs": 20,
+    "gate_reg_write_weight": 0.0004,
+    "gate_reg_read_weight": 5e-05,
+    "gate_reg_alpha_weight": 0.0002,
+    "gate_reg_write_targets": [
+      0.18,
+      0.2,
+      0.24,
+      0.3,
+      0.36
+    ],
+    "gate_reg_read_targets": [
+      0.26,
+      0.28,
+      0.32,
+      0.38,
+      0.42
+    ],
+    "gate_reg_alpha_caps": [
+      0.22,
+      0.24,
+      0.28,
+      0.34,
+      0.4
+    ],
+    "enable_write_content_stopgrad": false,
+    "write_content_stopgrad_mode": "partial",
+    "write_content_stopgrad_rho": 0.3,
+    "write_content_stopgrad_stages": [
+      0,
+      1,
+      2
+    ],
+    "enable_slot_prototype_write": false,
+    "slot_write_topk": 2,
+    "slot_write_temperature": 1.0,
+    "slot_write_update_scale": 1.0,
+    "slot_write_load_balance_weight": 0.0001,
+    "enable_coba_gaupos_lse": false,
+    "enable_coba_mcim_bridge": true,
+    "coba_gaupos_stages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "coba_neighbor_k": 16,
+    "coba_sigma": 0.2,
+    "coba_hidden_ratio": 1.0,
+    "coba_gate_init": 0.05,
+    "coba_coord_scale": 1.0,
+    "coba_dropout": 0.0,
+    "coba_gpe_reduce": "max",
+    "coba_order_index": 0,
+    "coba_inject_mcim_to_decoder": true,
+    "coba_mcim_inject_gate_init": 0.1,
+    "coba_use_checkpoint": true,
+    "coba_point_chunk_size": 16384
+  },
+  "runtime": {
+    "seed": 42,
+    "ignore_index": -1,
+    "use_amp": true,
+    "amp_dtype": "bf16",
+    "use_tf32": true,
+    "benchmark": true,
+    "deterministic": false
+  },
+  "weights": {
+    "fold1": {
+      "filename": "my_model_fold1_best.pth",
+      "sha256": "ed7d3f0acf88e42aeec00030521a8ebc809738d1af7c73cdd39c8ca9d77507ab"
+    },
+    "fold2": {
+      "filename": "my_model_fold2_best.pth",
+      "sha256": "b352afedc1819844a63d24ce145e84150720c7fd24f2f26c78e6a009893ab862"
+    }
+  }
+}
